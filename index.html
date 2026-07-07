@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>PIECES — pull yourself together</title>
+    <meta
+      name="description"
+      content="Make a fist to snap a pic — it shatters into floating circles. Pinch them mid-air and drag them back where they belong. A hand-tracking puzzle in your browser."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='40' fill='%234BE6DC' stroke='%2316171D' stroke-width='9'/><circle cx='63' cy='38' r='12' fill='%23FF6B5C' stroke='%2316171D' stroke-width='6'/></svg>"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Space+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="stage">
+      <video id="cam" playsinline muted></video>
+      <canvas id="view"></canvas>
+
+      <!-- HUD chrome -->
+      <div class="hud" id="hud" hidden>
+        <div class="chip brand"><span class="dot"></span>PIECES</div>
+        <div class="chip status" id="statusChip">✊ FIST TO SNAP</div>
+        <div class="hint" id="hint">strike a pose · make a fist to snap</div>
+        <button class="chip btn snap" id="snapBtn">◉ SNAP</button>
+        <button class="chip btn restart" id="restartBtn" hidden>↺ RESTART</button>
+      </div>
+
+      <!-- Countdown -->
+      <div class="count" id="count" hidden><span id="countNum">3</span></div>
+
+      <!-- Solved card -->
+      <div class="card" id="solvedCard" hidden>
+        <p class="eyebrow">◉ ALL PIECES PLACED</p>
+        <h2>Back<br />together!</h2>
+        <p class="time" id="solvedTime">0.0s</p>
+        <div class="row">
+          <button class="chip btn big" id="againBtn">GO AGAIN →</button>
+          <button class="chip btn big alt" id="saveBtn">SAVE PIC ↓</button>
+        </div>
+      </div>
+
+      <!-- Start gate -->
+      <div class="screen" id="startScreen">
+        <div class="deco" aria-hidden="true">
+          <span class="c c1"></span><span class="c c2"></span><span class="c c3"></span
+          ><span class="c c4"></span>
+        </div>
+        <div class="screen-inner">
+          <p class="chip eyebrow-chip"><span class="dot"></span>PIECES · A HAND-TRACKING PUZZLE</p>
+          <h1>Snap a pic.<br />Watch it fall<br />to pieces.</h1>
+          <p class="lede">
+            <b>Make a fist</b> and the camera snaps — then circles punch out of your photo and
+            float everywhere. <b>Pinch</b> them mid-air and drag each one back where it belongs.
+            Fastest fingers win. Nothing leaves your device.
+          </p>
+          <div class="cta-row">
+            <button class="chip btn big cta" id="enterBtn">ENABLE CAMERA →</button>
+            <button class="alt-link" id="demoBtn">no camera? play the demo</button>
+          </div>
+          <p class="fineprint">works best in Chrome on a laptop · camera stays on-device</p>
+        </div>
+      </div>
+
+      <!-- Error / fallback -->
+      <div class="screen" id="errorScreen" hidden>
+        <div class="screen-inner">
+          <p class="chip eyebrow-chip"><span class="dot"></span>SIGNAL LOST</p>
+          <h1 id="errTitle">No camera.</h1>
+          <p class="lede" id="errMsg"></p>
+          <div class="cta-row">
+            <button class="chip btn big cta" id="retryBtn">TRY AGAIN</button>
+            <button class="alt-link" id="demoBtn2">play the demo instead</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="chip loading" id="loading" hidden>LOADING HAND MODEL…</div>
+    </div>
+
+    <script type="module" src="js/app.js"></script>
+  </body>
+</html>

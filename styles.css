@@ -1,0 +1,426 @@
+/* PIECES — pop/sticker look: flat cyan void, ink outlines, paper chips.
+   --accent must match LOOK.accent in js/config.js (the punched holes are
+   filled with it so they read as holes through to the page). */
+
+:root {
+  --accent: #4be6dc;
+  --ink: #16171d;
+  --paper: #fffdf6;
+  --coral: #ff6b5c;
+  --mono: 'Space Mono', ui-monospace, monospace;
+  --disp: 'Bricolage Grotesque', system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background: var(--accent);
+  color: var(--ink);
+  font-family: var(--disp);
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.stage {
+  position: fixed;
+  inset: 12px;
+  border-radius: 22px;
+  overflow: hidden;
+  background: var(--accent);
+  border: 2.5px solid var(--ink);
+}
+
+video {
+  display: none;
+}
+
+#view {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+}
+
+/* ── chips ─────────────────────────────────────────────────────────── */
+
+.chip {
+  position: absolute;
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: var(--paper);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  padding: 8px 15px;
+  box-shadow: 3px 3px 0 var(--ink);
+  user-select: none;
+  white-space: nowrap;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--coral);
+  border: 2px solid var(--ink);
+  flex: none;
+}
+
+.brand {
+  top: 16px;
+  left: 16px;
+  transform: rotate(-2deg);
+  font-size: 13px;
+}
+
+.status {
+  top: 16px;
+  right: 16px;
+  transform: rotate(1.5deg);
+}
+
+button.chip {
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+button.chip:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+button.chip:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--ink);
+}
+
+.snap {
+  bottom: 16px;
+  right: 16px;
+  background: var(--coral);
+  color: var(--paper);
+  font-size: 14px;
+  padding: 12px 20px;
+}
+
+.restart {
+  bottom: 16px;
+  right: 16px;
+}
+
+.btn.big {
+  position: static;
+  font-size: 14px;
+  padding: 13px 22px;
+}
+
+.btn.big.cta,
+.card .btn.big:not(.alt) {
+  background: var(--coral);
+  color: var(--paper);
+}
+
+.loading {
+  bottom: 16px;
+  left: 16px;
+  font-size: 11px;
+  animation: pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.55;
+  }
+}
+
+.hint {
+  position: absolute;
+  z-index: 4;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--mono);
+  font-size: 12.5px;
+  letter-spacing: 0.05em;
+  color: var(--paper);
+  background: rgba(22, 23, 29, 0.55);
+  padding: 8px 16px;
+  border-radius: 999px;
+  backdrop-filter: blur(6px);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* ── countdown ─────────────────────────────────────────────────────── */
+
+.count {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+.count span {
+  font-family: var(--disp);
+  font-weight: 800;
+  font-size: clamp(120px, 32vmin, 280px);
+  line-height: 1;
+  color: var(--paper);
+  -webkit-text-stroke: 5px var(--ink);
+  text-shadow: 9px 9px 0 rgba(22, 23, 29, 0.35);
+  animation: numPop 0.55s cubic-bezier(0.2, 1.6, 0.4, 1) both;
+}
+
+@keyframes numPop {
+  from {
+    transform: scale(0.3) rotate(-8deg);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1) rotate(0);
+    opacity: 1;
+  }
+}
+
+/* ── solved card ───────────────────────────────────────────────────── */
+
+.card {
+  position: absolute;
+  z-index: 7;
+  left: 50%;
+  top: 50%;
+  background: var(--paper);
+  border: 2.5px solid var(--ink);
+  border-radius: 26px;
+  box-shadow: 10px 10px 0 rgba(22, 23, 29, 0.8);
+  padding: 34px 42px 32px;
+  text-align: center;
+  animation: cardIn 0.5s cubic-bezier(0.2, 1.5, 0.4, 1) both;
+}
+
+@keyframes cardIn {
+  from {
+    transform: translate(-50%, -50%) rotate(-8deg) scale(0.6);
+    opacity: 0;
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(-1.5deg) scale(1);
+    opacity: 1;
+  }
+}
+
+.card {
+  transform: translate(-50%, -50%) rotate(-1.5deg);
+}
+
+.card .eyebrow {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--coral);
+  margin-bottom: 10px;
+}
+
+.card h2 {
+  font-weight: 800;
+  font-size: clamp(38px, 7vmin, 58px);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+}
+
+.card .time {
+  font-family: var(--mono);
+  font-size: 19px;
+  font-weight: 700;
+  margin: 16px 0 22px;
+}
+
+.card .row {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* ── full screens (start / error) ──────────────────────────────────── */
+
+.screen {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  background: var(--accent);
+  display: flex;
+  align-items: center;
+  padding: min(8vw, 90px);
+}
+
+.screen-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 680px;
+}
+
+.eyebrow-chip {
+  position: static;
+  margin-bottom: 26px;
+  transform: rotate(-1.5deg);
+}
+
+.screen h1 {
+  font-weight: 800;
+  font-size: clamp(46px, 9vmin, 96px);
+  line-height: 0.95;
+  letter-spacing: -0.025em;
+  margin-bottom: 22px;
+}
+
+.screen .lede {
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.55;
+  max-width: 52ch;
+  margin-bottom: 30px;
+}
+
+.cta-row {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.alt-link {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--ink);
+  background: none;
+  border: none;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+.alt-link:hover {
+  color: var(--coral);
+}
+
+.fineprint {
+  margin-top: 22px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  opacity: 0.6;
+}
+
+/* floating cutout circles on the start screen — a taste of the game */
+.deco {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.deco .c {
+  position: absolute;
+  border-radius: 50%;
+  border: 2.5px solid var(--ink);
+  animation: bob 5s ease-in-out infinite;
+}
+
+.deco .c1 {
+  width: 130px;
+  height: 130px;
+  right: 12%;
+  top: 14%;
+  background: var(--paper);
+  box-shadow: 6px 8px 0 rgba(22, 23, 29, 0.3);
+}
+
+.deco .c2 {
+  width: 70px;
+  height: 70px;
+  right: 26%;
+  top: 38%;
+  background: var(--coral);
+  animation-delay: -1.6s;
+  box-shadow: 5px 6px 0 rgba(22, 23, 29, 0.3);
+}
+
+.deco .c3 {
+  width: 180px;
+  height: 180px;
+  right: 8%;
+  bottom: 16%;
+  background: transparent;
+  border-style: dashed;
+  animation-delay: -3.1s;
+}
+
+.deco .c4 {
+  width: 44px;
+  height: 44px;
+  right: 34%;
+  bottom: 30%;
+  background: var(--ink);
+  animation-delay: -2.2s;
+}
+
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-14px);
+  }
+}
+
+@media (max-width: 640px) {
+  .stage {
+    inset: 8px;
+    border-radius: 16px;
+  }
+
+  .screen {
+    padding: 28px 24px;
+  }
+
+  .deco .c1,
+  .deco .c3 {
+    display: none;
+  }
+
+  .screen .lede {
+    font-size: 15px;
+  }
+
+  .hint {
+    bottom: 74px;
+    font-size: 11px;
+    max-width: calc(100% - 32px);
+    white-space: normal;
+    text-align: center;
+  }
+}
